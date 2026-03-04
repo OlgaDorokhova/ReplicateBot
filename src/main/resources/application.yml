@@ -1,0 +1,39 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  application:
+    name: replicatebot
+
+# Telegram Bot Configuration
+telegram:
+  bot:
+    token: ${TELEGRAM_BOT_TOKEN:}
+
+    username: ${TELEGRAM_BOT_USERNAME:}
+
+# Replicate API Configuration
+app:
+  replicate:
+    api-key: ${REPLICATE_API_KEY:}
+    base-url: https://api.replicate.com/v1
+    default-model: stability-ai/stable-diffusion-3.5-large
+    timeout-seconds: 180
+    polling-interval-ms: 2000
+
+# Generation defaults
+generation:
+  width: 1024
+  height: 1024
+  num-outputs: 1
+  num-inference-steps: 30
+  guidance-scale: 7.5
+  scheduler: DPMSolverMultistep
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.example: INFO
+    org.springframework.web: WARN
+    org.telegram: INFO
